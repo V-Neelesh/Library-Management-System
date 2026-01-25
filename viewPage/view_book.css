@@ -1,0 +1,85 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    width: 60%;
+    padding: 10px;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background-color: #1e40af;
+}
+
+.book-details {
+    display: none;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.book-cover img {
+    width: 200px;
+    border-radius: 8px;
+}
+
+.details {
+    flex: 1;
+}
+
+.genres {
+    margin: 10px 0;
+}
+
+.tag {
+    background-color: #e0e7ff;
+    color: #1e40af;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-right: 5px;
+    font-size: 14px;
+}
+
+.rating {
+    color: #f59e0b;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.not-found {
+    display: none;
+    text-align: center;
+    color: red;
+    font-size: 18px;
+    margin-top: 20px;
+}

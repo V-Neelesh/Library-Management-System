@@ -1,0 +1,11 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Node.js Project",
+			"type": "shell",
+			"command": "npm run build && npm start",
+			"group": "build"
+		}
+	]
+}

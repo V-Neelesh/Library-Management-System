@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Book - Library Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="returnBook.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            padding: 40px 20px;
+        }
+        .return-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+        .return-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .return-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .return-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        .return-card h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: 600;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+        #messageContainer {
+            margin-bottom: 20px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.4s ease-out;
+        }
+        .close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #333;
+        }
+        .btn {
+            border-radius: 6px;
+            padding: 10px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-confirm {
+            background: #667eea;
+            color: white;
+        }
+        .btn-confirm:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+        }
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+        .btn-cancel:hover {
+            background: #d0d0d0;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="student page.html">📚 LibraryHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="student page.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="view_book.html">View Books</a></li>
+                    <li class="nav-item"><a class="nav-link" href="issuebook.html">My Issues</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="returnbook.html">Return Book</a></li>
+                    <li class="nav-item"><a class="nav-link logout-btn" href="Login.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+                    <li class="nav-item"><a class="nav-link active" href="returnBook.html">Return Book</a></li>
+                    <li class="nav-item"><a class="nav-link text-danger fw-bold" href="logout.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="return-header">
+            <h1>📖 Return Book</h1>
+            <p>Select the book you want to return from your issued books</p>
+        </div>
+
+        <div id="messageContainer"></div>
+
+        <div class="return-card">
+            <h2>Your Issued Books</h2>
+            <div id="issuedBooksContainer">
+                <div class="loading">Loading your books...</div>
+            </div>
+        </div>
+
+        <div id="returnModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Confirm Book Return</h2>
+                <div id="modalBookDetails"></div>
+                <div class="modal-actions">
+                    <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-confirm" onclick="confirmReturn()">Confirm Return</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is logged in
+        const currentUser = JSON.parse(localStorage.getItem('loggedUser'));
+        if (!currentUser) {
+            alert('Please login first');
+            window.location.href = 'Login.html';
+        }
+
+        let selectedBook = null;
+        const modal = document.getElementById('returnModal');
+        const closeBtn = document.querySelector('.close');
+
+        closeBtn.onclick = closeModal;
+        window.onclick = (event) => {
+            if (event.target === modal) closeModal();
+        };
+
+        let issuedBooksArray = [];
+
+        async function loadIssuedBooks() {
+            try {
+                const res = await fetch(`/api/issues/user/${currentUser.user_id}`);
+                if (!res.ok) {
+                    const body = await res.json().catch(() => ({}));
+                    throw new Error(body.message || 'Failed to load issued books');
+                }
+                const body = await res.json();
+                const userBooks = body.data || [];
+                issuedBooksArray = userBooks;
+
+                if (userBooks.length > 0) {
+                    displayBooks(userBooks);
+                } else {
+                    document.getElementById('issuedBooksContainer').innerHTML = 
+                        '<p class="text-center text-muted">No issued books found. You can issue books from the View Books section.</p>';
+                }
+            } catch (error) {
+                showMessage('Error loading books', 'error');
+                console.error(error);
+            }
+        }
+
+        function displayBooks(books) {
+            let html = '<div class="row">';
+            books.forEach(book => {
+                const today = new Date();
+                const dueDate = new Date(book.due_date);
+                const isOverdue = dueDate < today;
+                const daysLeft = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+                
+                html += `
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card h-100 ${isOverdue ? 'border-danger' : ''}">
+                            <div class="card-body">
+                                <h5 class="card-title">${book.book_id?.title || 'Unknown'}</h5>
+                                <p class="card-text"><strong>Author:</strong> ${book.book_id?.author || ''}</p>
+                                <p class="card-text"><strong>ISBN:</strong> ${book.book_id?.isbn || ''}</p>
+                                <p class="card-text"><strong>Issue Date:</strong> ${new Date(book.issue_date).toLocaleDateString()}</p>
+                                <p class="card-text"><strong>Due Date:</strong> <span style="color: ${isOverdue ? 'red' : 'green'}; font-weight: bold;">${new Date(book.due_date).toLocaleDateString()}</span></p>
+                                <p class="card-text"><small style="color: ${isOverdue ? 'red' : 'blue'};">
+                                    ${isOverdue ? `⚠️ Overdue by ${Math.abs(daysLeft)} days` : `✓ ${daysLeft} days remaining`}
+                                </small></p>
+                                <button class="btn ${isOverdue ? 'btn-danger' : 'btn-primary'} w-100" onclick="openReturnModal('${book._id}', '${(book.book_id?.title || '').replace(/'/g, "\\'")}', '${(book.book_id?.author || '').replace(/'/g, "\\'")}')">
+                                    ${isOverdue ? 'Return (Overdue)' : 'Return Book'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            document.getElementById('issuedBooksContainer').innerHTML = html;
+        }
+
+        function openReturnModal(bookId, title, author) {
+            selectedBook = { id: bookId, title, author };
+            
+            document.getElementById('modalBookDetails').innerHTML = `
+                <p><strong>Title:</strong> ${title}</p>
+                <p><strong>Author:</strong> ${author}</p>
+                <p><strong>Book ID:</strong> ${bookId}</p>
+                <p style="color: #e74c3c; margin-top: 15px;">Are you sure you want to return this book?</p>
+            `;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            selectedBook = null;
+        }
+
+        async function confirmReturn() {
+            if (!selectedBook) return;
+            try {
+                const res = await fetch('/api/books/return', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ issue_id: selectedBook.id })
+                });
+                if (!res.ok) {
+                    const body = await res.json().catch(() => ({}));
+                    throw new Error(body.message || 'Failed to return book');
+                }
+                showMessage(`✓ Book "${selectedBook.title}" returned successfully!`, 'success');
+                closeModal();
+                loadIssuedBooks();
+            } catch (error) {
+                showMessage('Error processing return', 'error');
+                console.error(error);
+            }
+        }
+
+        function showMessage(msg, type) {
+            const container = document.getElementById('messageContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            container.innerHTML = `<div class="alert ${alertClass} alert-dismissible fade show" role="alert">${msg}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>`;
+            setTimeout(() => container.innerHTML = '', 5000);
+        }
+
+        // Load books when page opens
+        document.addEventListener('DOMContentLoaded', loadIssuedBooks);
+    </script>

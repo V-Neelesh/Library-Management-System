@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LibraryHub - Home</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="navbar.css">
+
+<style>
+body {
+  background:#f4f6f9;
+  font-family:Segoe UI, sans-serif;
+}
+
+/* HERO */
+.hero {
+  background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.7)),
+  url('https://images.unsplash.com/photo-1507842217343-583bb7270b66');
+  background-size:cover;
+  color:white;
+  padding:80px 0;
+  text-align:center;
+}
+
+/* SECTION */
+.section {
+  padding:60px 0;
+}
+
+/* BOOK CARD */
+.book-card {
+  background:white;
+  border-radius:15px;
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
+  transition:.3s;
+  height:100%;
+  cursor:pointer;
+}
+.book-card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+.book-icon {
+  height:160px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:3rem;
+  color:white;
+  border-radius:15px 15px 0 0;
+  background:linear-gradient(135deg,#4ecdc4,#2a9d8f);
+}
+
+.book-body {
+  padding:20px;
+}
+
+.category-title {
+  font-weight:700;
+  color:#2c3e50;
+  margin-bottom:30px;
+  cursor:pointer;
+  display:inline-block;
+}
+
+.category-title:hover {
+  color:#3498db;
+}
+
+.view-all-btn {
+  margin-top:20px;
+  text-align:center;
+}
+
+.view-all-btn a {
+  background:#3498db;
+  color:white;
+  padding:12px 30px;
+  border-radius:25px;
+  text-decoration:none;
+  transition:.3s;
+  display:inline-block;
+}
+
+.view-all-btn a:hover {
+  background:#2980b9;
+  transform:translateY(-2px);
+}
+
+/* MODAL */
+.modal-backdrop {
+  background-color:rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  border:none;
+  border-radius:15px;
+  box-shadow:0 15px 45px rgba(0,0,0,.3);
+}
+
+.modal-header {
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:white;
+  border:none;
+  border-radius:15px 15px 0 0;
+}
+
+.modal-header .btn-close {
+  filter:brightness(0) invert(1);
+}
+
+.category-books-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:20px;
+  margin:20px 0;
+}
+
+.book-grid-card {
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+  transition:.3s;
+}
+
+.book-grid-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.book-grid-icon {
+  height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2.5rem;
+  color:white;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.book-grid-info {
+  padding:15px;
+  text-align:center;
+}
+
+.book-grid-info h6 {
+  font-weight:700;
+  margin-bottom:5px;
+  color:#2c3e50;
+}
+
+.book-grid-info p {
+  font-size:0.85rem;
+  color:#7f8c8d;
+  margin:0;
+}
+
+.issue-btn {
+  width:100%;
+  background:#3498db;
+  color:white;
+  border:none;
+  padding:8px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:10px;
+  transition:.3s;
+  font-size:0.9rem;
+  font-weight:600;
+}
+
+.issue-btn:hover {
+  background:#2980b9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="student page.html">📚 LibraryHub</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="student page.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="view_book.html">View Books</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="issuebook.html">My Issues</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="returnbook.html">Return Book</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link logout-btn" href="Login.html">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Welcome to LibraryHub</h1>
+  <p>Explore books by category & recommendations</p>
+</section>
+
+<!-- RECOMMENDED -->
+<section class="section container">
+  <h2 class="category-title" onclick="viewCategoryBooks('recommended')">⭐ Recommended Books</h2>
+  <div class="row g-4" id="recommendedBooks">
+
+    <div class="col-md-3">
+      <div class="book-card" onclick="viewCategoryBooks('recommended')">
+        <div class="book-icon"><i class="fas fa-hat-wizard"></i></div>
+        <div class="book-body">
+          <h5>Harry Potter</h5>
+          <p>J.K. Rowling</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="book-card" onclick="viewCategoryBooks('recommended')">
+        <div class="book-icon"><i class="fas fa-atom"></i></div>
+        <div class="book-body">
+          <h5>A Brief History of Time</h5>
+          <p>Stephen Hawking</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="book-card" onclick="viewCategoryBooks('recommended')">
+        <div class="book-icon"><i class="fas fa-scroll"></i></div>
+        <div class="book-body">
+          <h5>Sapiens</h5>
+          <p>Yuval Noah Harari</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="book-card" onclick="viewCategoryBooks('recommended')">
+        <div class="book-icon"><i class="fas fa-code"></i></div>
+        <div class="book-body">
+          <h5>Clean Code</h5>
+          <p>Robert C. Martin</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="view-all-btn">
+    <a href="#" onclick="viewCategoryBooks('recommended'); return false;">View All Recommended Books →</a>
+  </div>
+</section>
+
+<!-- STORY BOOKS -->
+<section class="section container">
+  <h2 class="category-title" onclick="viewCategoryBooks('story')">📖 Story Books</h2>
+  <div class="row g-4" id="storyBooks">
+
+    <div class="col-md-3">
+      <div class="book-card" onclick="viewCategoryBooks('story')">
+        <div class="book-icon"><i class="fas fa-ring"></i></div>
+        <div class="book-body">
+          <h5>Lord of the Rings</h5>
+          <p>J.R.R. Tolkien</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="book-card" onclick="viewCategoryBooks('story')">
+        <div class="book-icon"><i class="fas fa-heart"></i></div>
+        <div class="book-body">
+          <h5>Pride & Prejudice</h5>
+          <p>Jane Austen</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="view-all-btn">
+    <a href="#" onclick="viewCategoryBooks('story'); return false;">View All Story Books →</a>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section class="section container">
+  <h2 class="category-title" onclick="viewCategoryBooks('science')">🔬 Science Books</h2>
+  <div class="row g-4" id="scienceBooks">
+
+    <div class="col-md-3">
+      <div class="book-card" onclick="viewCategoryBooks('science')">
+        <div class="book-icon"><i class="fas fa-dna"></i></div>
+        <div class="book-body">
+          <h5>The Selfish Gene</h5>
+          <p>Richard Dawkins</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="view-all-btn">
+    <a href="#" onclick="viewCategoryBooks('science'); return false;">View All Science Books →</a>
+  </div>
+</section>
+
+<footer class="text-center p-4 bg-dark text-white">
+  © 2024 LibraryHub
+</footer>
+
+<!-- CATEGORY MODAL -->
+<div class="modal fade" id="categoryModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="categoryTitle">Books</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="category-books-grid" id="booksGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Complete book database
+  const booksDatabase = {
+    recommended: [
+      { id: 1, title: 'Harry Potter', author: 'J.K. Rowling', icon: 'fas fa-hat-wizard', isbn: '978-0747532699' },
+      { id: 2, title: 'A Brief History of Time', author: 'Stephen Hawking', icon: 'fas fa-atom', isbn: '978-0553380163' },
+      { id: 3, title: 'Sapiens', author: 'Yuval Noah Harari', icon: 'fas fa-scroll', isbn: '978-0062316097' },
+      { id: 4, title: 'Clean Code', author: 'Robert C. Martin', icon: 'fas fa-code', isbn: '978-0132350884' },
+      { id: 5, title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', icon: 'fas fa-wine-glass-alt', isbn: '978-0743273565' },
+      { id: 6, title: 'To Kill a Mockingbird', author: 'Harper Lee', icon: 'fas fa-dove', isbn: '978-0061120084' },
+      { id: 7, title: '1984', author: 'George Orwell', icon: 'fas fa-eye', isbn: '978-0451524935' },
+      { id: 8, title: 'The Catcher in the Rye', author: 'J.D. Salinger', icon: 'fas fa-wheat', isbn: '978-0316769174' }
+    ],
+    story: [
+      { id: 9, title: 'Lord of the Rings', author: 'J.R.R. Tolkien', icon: 'fas fa-ring', isbn: '978-0544003415' },
+      { id: 10, title: 'Pride & Prejudice', author: 'Jane Austen', icon: 'fas fa-heart', isbn: '978-0141439518' },
+      { id: 11, title: 'Jane Eyre', author: 'Charlotte Brontë', icon: 'fas fa-book-open', isbn: '978-0143039990' },
+      { id: 12, title: 'Wuthering Heights', author: 'Emily Brontë', icon: 'fas fa-mountain', isbn: '978-0141439556' },
+      { id: 13, title: 'The Hobbit', author: 'J.R.R. Tolkien', icon: 'fas fa-door-open', isbn: '978-0547928227' },
+      { id: 14, title: 'Alice in Wonderland', author: 'Lewis Carroll', icon: 'fas fa-rabbit', isbn: '978-0141439174' },
+      { id: 15, title: 'Sherlock Holmes', author: 'Arthur Conan Doyle', icon: 'fas fa-mask', isbn: '978-0141439471' },
+      { id: 16, title: 'The Picture of Dorian Gray', author: 'Oscar Wilde', icon: 'fas fa-image', isbn: '978-0141439570' }
+    ],
+    science: [
+      { id: 17, title: 'The Selfish Gene', author: 'Richard Dawkins', icon: 'fas fa-dna', isbn: '978-0199291151' },
+      { id: 18, title: 'Cosmos', author: 'Carl Sagan', icon: 'fas fa-sun', isbn: '978-0345331846' },
+      { id: 19, title: 'The Elegant Universe', author: 'Brian Greene', icon: 'fas fa-star', isbn: '978-0393046884' },
+      { id: 20, title: 'Gödel, Escher, Bach', author: 'Douglas Hofstadter', icon: 'fas fa-brain', isbn: '978-0465026562' },
+      { id: 21, title: 'The Structure of Scientific Revolutions', author: 'Thomas Kuhn', icon: 'fas fa-flask', isbn: '978-0226458144' },
+      { id: 22, title: 'A Grand Tour of the Moon', author: 'Robert Jastrow', icon: 'fas fa-moon', isbn: '978-0486256269' },
+      { id: 23, title: 'Hyperspace', author: 'Michio Kaku', icon: 'fas fa-vortex', isbn: '978-0385477529' },
+      { id: 24, title: 'The Nature of Reality', author: 'Brian Clegg', icon: 'fas fa-cube', isbn: '978-0715644271' }
+    ]
+  };
+
+  // View category books in modal
+  function viewCategoryBooks(category) {
+    const books = booksDatabase[category];
+    const titles = {
+      recommended: '⭐ Recommended Books',
+      story: '📖 Story Books',
+      science: '🔬 Science Books'
+    };
+
+    document.getElementById('categoryTitle').textContent = titles[category];
+    
+    let html = '';
+    books.forEach(book => {
+      html += `
+        <div class="book-grid-card">
+          <div class="book-grid-icon">
+            <i class="${book.icon}"></i>
+          </div>
+          <div class="book-grid-info">
+            <h6>${book.title}</h6>
+            <p>${book.author}</p>
+            <p style="font-size: 0.75rem; color: #95a5a6; margin-top: 5px;">ISBN: ${book.isbn}</p>
+            <button class="issue-btn" onclick="issueBook('${book.title}', '${book.author}')">📕 Issue Book</button>
+          </div>
+        </div>
+      `;
+    });
+
+    document.getElementById('booksGrid').innerHTML = html;
+    
+    const modal = new bootstrap.Modal(document.getElementById('categoryModal'));
+    modal.show();
+  }
+
+  // Issue book function
+  async function issueBook(title, author) {
+    const currentUser = JSON.parse(localStorage.getItem('loggedUser'));
+    if (!currentUser) {
+      alert('Please login first');
+      window.location.href = 'Login.html';
+      return;
+    }
+
+    try {
+      const resBooks = await fetch('/api/books');
+      const body = await resBooks.json();
+      const books = body.data || [];
+      const match = books.find((b) => b.title.toLowerCase() === title.toLowerCase());
+      if (!match) {
+        alert('Selected book is not available in the library database yet.');
+        return;
+      }
+      const dueDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
+      const resIssue = await fetch('/api/books/issue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ book_id: match._id, user_id: currentUser.user_id, due_date: dueDate })
+      });
+      if (!resIssue.ok) {
+        const errBody = await resIssue.json().catch(() => ({}));
+        throw new Error(errBody.message || 'Failed to issue book');
+      }
+      alert(`✓ Book "${title}" has been issued!\n\nDue Date: ${new Date(dueDate).toLocaleDateString()}`);
+    } catch (e) {
+      alert(`Error issuing book: ${e.message}`);
+    }
+  }
+</script>
